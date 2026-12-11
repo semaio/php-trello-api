@@ -116,6 +116,12 @@ class CardMembersApiTest extends ApiTestCase
         static::assertEquals($response, $api->removeVote($this->fakeParentId, $this->fakeId));
     }
 
+    #[Test]
+    public function shouldGetMembersVoted(): void
+    {
+        $this->assertApiCall('get', 'cards/'.$this->fakeParentId.'/membersVoted', [], static fn (CardMembersApi $api): array => $api->voted('5461efc60872da1eca5bf45d'));
+    }
+
     protected function getApiClass(): string
     {
         return CardMembersApi::class;

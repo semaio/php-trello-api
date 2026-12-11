@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Semaio\TrelloApi\Tests\Client;
 
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\Exception;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -21,25 +22,22 @@ use Semaio\TrelloApi\Client\HttpClientInterface;
 /**
  * Class HttpClientTest.
  */
+#[AllowMockObjectsWithoutExpectations]
 class HttpClientTest extends TestCase
 {
     /**
-     * @var ClientInterface|MockObject
      */
     protected ClientInterface|MockObject $baseHttpClient;
 
     /**
-     * @var RequestFactoryInterface|MockObject
      */
     protected MockObject|RequestFactoryInterface $requestFactory;
 
     /**
-     * @var StreamFactoryInterface|MockObject
      */
     protected MockObject|StreamFactoryInterface $streamFactory;
 
     /**
-     * @var HttpClient
      */
     protected HttpClient $httpClient;
 

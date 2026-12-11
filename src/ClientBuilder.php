@@ -17,17 +17,14 @@ use Semaio\TrelloApi\Routing\UriGenerator;
 class ClientBuilder
 {
     /**
-     * @var HttpClientInterface|null
      */
     private ?HttpClientInterface $httpClient = null;
 
     /**
-     * @var RequestFactoryInterface|null
      */
     private ?RequestFactoryInterface $requestFactory = null;
 
     /**
-     * @var StreamFactoryInterface|null
      */
     private ?StreamFactoryInterface $streamFactory = null;
 

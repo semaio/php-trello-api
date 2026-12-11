@@ -36,4 +36,25 @@ class CardLabelsApi extends AbstractApi
     {
         return $this->delete($this->getPath($id, 'cards/#id#/idLabels').'/'.rawurlencode($label));
     }
+
+    /**
+     * Add an existing label to a given card.
+     */
+    public function add(string $id, string $labelId): array
+    {
+        return $this->post($this->getPath($id, 'cards/#id#/idLabels'), [
+            'value' => $labelId,
+        ]);
+    }
+
+    /**
+     * Create a new label on the board of a given card and add it to the card.
+     */
+    public function create(string $id, ?string $color, ?string $name = null): array
+    {
+        return $this->post($this->getPath($id, 'cards/#id#/labels'), [
+            'color' => $color,
+            'name' => $name,
+        ]);
+    }
 }

@@ -9,14 +9,14 @@ jobs:
         strategy:
             fail-fast: true
             matrix:
-                php: [8.2,8.3,8.4]
+                php: ['8.5', '8.6']
                 dependency-version: [prefer-stable]
 
         name: P${{ matrix.php }} - ${{ matrix.dependency-version }}
 
         steps:
             -   name: Checkout code
-                uses: actions/checkout@v4
+                uses: actions/checkout@v5
 
             -   name: Cache dependencies
                 uses: actions/cache@v4
@@ -34,7 +34,11 @@ jobs:
 
             -   name: Install dependencies
                 run: |
-                    composer update --${{ matrix.dependency-version }} --prefer-dist --no-interaction --no-suggest
+                    composer update --${{ matrix.dependency-version }} --prefer-dist --no-interaction
+
+            -   name: Check coding standard
+                if: matrix.php == '8.5'
+                run: vendor/bin/php-cs-fixer check --diff
 
             -   name: Execute tests
                 run: vendor/bin/phpunit --coverage-clover clover.xml

@@ -71,4 +71,12 @@ class ChecklistItemsApi extends AbstractApi
     {
         return $this->delete($this->getPath($id).'/'.rawurlencode($itemId));
     }
+
+    /**
+     * Get a given item of a given checklist.
+     */
+    public function show(string $id, string $itemId, array $params = []): array
+    {
+        return $this->get($this->getPath($id).'/'.rawurlencode($itemId), $params);
+    }
 }

@@ -57,13 +57,15 @@ class NotificationApi extends AbstractApi
     }
 
     /**
-     * Set all notification's as read.
+     * Mark all notifications (or the given ones) as read or unread.
+     *
+     * @param array $params Any of "read" (bool, default true), "ids" (comma separated notification ids)
      *
      * @see https://trello.com/docs/api/notification/#put-1-notifications-idnotification-unread
      */
-    public function setAllRead(): array
+    public function setAllRead(array $params = []): array
     {
-        return $this->post($this->getPath().'/all/read');
+        return $this->post($this->getPath().'/all/read', $params);
     }
 
     /**

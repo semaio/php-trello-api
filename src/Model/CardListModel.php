@@ -65,7 +65,7 @@ class CardListModel extends AbstractModel implements CardListModelInterface
      */
     public function getBoard()
     {
-        return new BoardModel($this->client, $this->client->getBoardApi(), $this->getBoardId());
+        return new BoardModel($this->client, $this->client->boards(), $this->getBoardId());
     }
 
     /**
@@ -130,7 +130,7 @@ class CardListModel extends AbstractModel implements CardListModelInterface
         $cards = [];
 
         foreach ($this->data['cards'] as $card) {
-            $cards[] = new CardModel($this->client, $this->client->getCardApi(), $card['id']);
+            $cards[] = new CardModel($this->client, $this->client->cards(), $card['id']);
         }
 
         return $cards;

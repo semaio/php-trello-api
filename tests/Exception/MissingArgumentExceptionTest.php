@@ -11,7 +11,6 @@ use Semaio\TrelloApi\Exception\MissingArgumentException;
 class MissingArgumentExceptionTest extends TestCase
 {
     /**
-     * @var MissingArgumentException
      */
     protected MissingArgumentException $missingArgumentException;
 

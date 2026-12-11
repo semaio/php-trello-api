@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Semaio\TrelloApi\Tests\Api\Member;
 
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use Semaio\TrelloApi\Api\Member\Board\MemberBoardBackgroundsApi;
@@ -12,6 +13,7 @@ use Semaio\TrelloApi\Api\Member\MemberBoardsApi;
 use Semaio\TrelloApi\Exception\InvalidArgumentException;
 use Semaio\TrelloApi\Tests\Api\ApiTestCase;
 
+#[AllowMockObjectsWithoutExpectations]
 #[Group('unit')]
 class MemberBoardsApiTest extends ApiTestCase
 {

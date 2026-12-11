@@ -11,7 +11,6 @@ use Semaio\TrelloApi\Exception\InvalidJsonResponseException;
 class InvalidJsonResponseExceptionTest extends TestCase
 {
     /**
-     * @var InvalidJsonResponseException
      */
     protected InvalidJsonResponseException $invalidJsonResponseException;
 

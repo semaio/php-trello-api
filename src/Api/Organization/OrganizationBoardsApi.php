@@ -8,7 +8,7 @@ use Semaio\TrelloApi\Api\AbstractApi;
 
 class OrganizationBoardsApi extends AbstractApi
 {
-    protected string $path = 'organization/#id#/boards';
+    protected string $path = 'organizations/#id#/boards';
 
     /**
      * Get boards related to a given organization.

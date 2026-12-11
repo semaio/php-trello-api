@@ -122,7 +122,7 @@ class BoardModel extends AbstractModel implements BoardModelInterface
      */
     public function getOrganization()
     {
-        return new OrganizationModel($this->client, $this->client->getOrganizationApi(), $this->getOrganizationId());
+        return new OrganizationModel($this->client, $this->client->organizations(), $this->getOrganizationId());
     }
 
     /**
@@ -133,7 +133,7 @@ class BoardModel extends AbstractModel implements BoardModelInterface
         $lists = [];
 
         foreach ($this->data['lists'] as $data) {
-            $lists[$data['id']] = new CardListModel($this->client, $this->client->getCardListApi(), $data['id']);
+            $lists[$data['id']] = new CardListModel($this->client, $this->client->lists(), $data['id']);
         }
 
         return $lists;

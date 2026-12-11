@@ -82,7 +82,7 @@ class ChecklistModel extends AbstractModel implements ChecklistModelInterface
      */
     public function getBoard()
     {
-        return new BoardModel($this->client, $this->client->getBoardApi(), $this->getBoardId());
+        return new BoardModel($this->client, $this->client->boards(), $this->getBoardId());
     }
 
     /**
@@ -116,7 +116,7 @@ class ChecklistModel extends AbstractModel implements ChecklistModelInterface
      */
     public function getCard()
     {
-        return new CardModel($this->client, $this->client->getCardApi(), $this->getCardId());
+        return new CardModel($this->client, $this->client->cards(), $this->getCardId());
     }
 
     /**

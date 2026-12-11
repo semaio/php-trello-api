@@ -16,7 +16,6 @@ use Psr\Http\Message\StreamInterface;
 class HttpClient implements HttpClientInterface
 {
     /**
-     * @var HttpExceptionHandler
      */
     protected HttpExceptionHandler $httpExceptionHandler;
 

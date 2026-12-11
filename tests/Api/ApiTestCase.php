@@ -26,14 +26,33 @@ abstract class ApiTestCase extends TestCase
         return preg_replace('/\#id\#/', $this->fakeParentId, $this->apiPath);
     }
 
+    /**
+     * Assert that the given API call triggers exactly one request with the given method, path and (optionally) parameters.
+     *
+     * @param callable(object): array $call
+     */
+    protected function assertApiCall(string $httpMethod, string $expectedPath, ?array $expectedParameters, callable $call): void
+    {
+        $response = ['response'];
+
+        $api = $this->getApiMock();
+        $invocation = $api->expects($this->once())->method($httpMethod);
+        if ($expectedParameters === null) {
+            $invocation->with($expectedPath);
+        } else {
+            $invocation->with($expectedPath, $expectedParameters);
+        }
+        $invocation->willReturn($response);
+
+        static::assertSame($response, $call($api));
+    }
+
     protected function getApiMock(): MockObject
     {
-        $mock = $this->getMockBuilder(TrelloClientInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mock = $this->createStub(TrelloClientInterface::class);
 
         return $this->getMockBuilder($this->getApiClass())
-            ->onlyMethods(['get', 'head', 'post', 'postRaw', 'patch', 'delete', 'put'])
+            ->onlyMethods(['get', 'head', 'post', 'postJson', 'postRaw', 'patch', 'delete', 'put', 'putJson'])
             ->setConstructorArgs([$mock])
             ->getMock();
     }

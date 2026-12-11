@@ -115,7 +115,7 @@ class OrganizationModel extends AbstractModel implements OrganizationModelInterf
         $boards = [];
 
         foreach ($this->data['idBoards'] as $boardId) {
-            $boards[] = new BoardModel($this->client, $this->client->getBoardApi(), $boardId);
+            $boards[] = new BoardModel($this->client, $this->client->boards(), $boardId);
         }
 
         return $boards;

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Semaio\TrelloApi\Tests\Api;
 
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use Semaio\TrelloApi\Api\CardList\CardListActionsApi;
@@ -12,6 +13,7 @@ use Semaio\TrelloApi\Api\CardListApi;
 use Semaio\TrelloApi\Exception\InvalidArgumentException;
 use Semaio\TrelloApi\Exception\MissingArgumentException;
 
+#[AllowMockObjectsWithoutExpectations]
 #[Group('unit')]
 class CardListApiTest extends ApiTestCase
 {

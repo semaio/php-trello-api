@@ -85,4 +85,12 @@ class CardMembersApi extends AbstractApi
     {
         return $this->delete($this->getPath($id).'/membersVoted/'.rawurlencode($memberId));
     }
+
+    /**
+     * Get the members who have voted on a given card.
+     */
+    public function voted(string $id, array $params = []): array
+    {
+        return $this->get($this->getPath($id, 'cards/#id#/membersVoted'), $params);
+    }
 }

@@ -176,8 +176,8 @@ class BoardMembersApiTest extends ApiTestCase
 
         $api = $this->getApiMock();
         $api->expects($this->once())
-            ->method('post')
-            ->with($this->getPath().'/'.$this->fakeId)
+            ->method('put')
+            ->with($this->getPath().'/'.$this->fakeId, ['type' => 'normal'])
             ->willReturn($response);
 
         static::assertEquals($response, $api->setRole($this->fakeParentId, $this->fakeId, 'normal'));
@@ -189,7 +189,7 @@ class BoardMembersApiTest extends ApiTestCase
         $this->expectException(InvalidArgumentException::class);
 
         $api = $this->getApiMock();
-        $api->expects($this->never())->method('post');
+        $api->expects($this->never())->method('put');
 
         $api->setRole($this->fakeParentId, $this->fakeId, 'unexisting');
     }

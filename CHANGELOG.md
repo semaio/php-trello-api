@@ -7,7 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-* ...
+### Added
+
+* New APIs: Applications, Batch, Custom Fields, Emoji, Enterprises, Plugins (Power-Ups) and Search (`$client->applications()`, `batch()`, `customFields()`, `emoji()`, `enterprises()`, `plugins()`, `search()`)
+* Actions: reactions (`ActionApi::reactions()`)
+* Boards: delete, custom field definitions, calendar/email key generation, organization tags, exports, memberships, "my preferences" and Power-Ups
+* Cards: custom field items, plugin data, check items by card, adding/creating labels, voted members, marking associated notifications as read
+* Checklists: get a single check item
+* Members: board backgrounds, custom board backgrounds, board stars, custom emoji, custom stickers, saved searches, notification channel settings, tokens, dismissing one-time messages
+* Notifications: `setAllRead()` accepts the `read` and `ids` parameters
+* Organizations: create, update, delete, actions, plugin data, logo, preferences, billable guests, members, memberships, tags and exports
+* `AbstractApi::postJson()` and `AbstractApi::putJson()` for endpoints that expect a JSON request body
+
+### Changed
+
+* **BREAKING:** The API accessors of `Client`/`ClientInterface` were renamed from `get<Name>Api()` to the name of the Trello endpoint group for a more fluent usage, e.g. `$client->cards()->show($id)`: `getActionApi()` → `actions()`, `getBoardApi()` → `boards()`, `getCardApi()` → `cards()`, `getCardListApi()` → `lists()`, `getChecklistApi()` → `checklists()`, `getLabelApi()` → `labels()`, `getMemberApi()` → `members()`, `getNotificationApi()` → `notifications()`, `getOrganizationApi()` → `organizations()`, `getTokenApi()` → `tokens()`, `getWebhookApi()` → `webhooks()`
+* Support for PHP 8.5 and 8.6
+* Updated development dependencies (PHPUnit 13, Symfony 7.4/8, PHP-CS-Fixer 3 replaces Easy Coding Standard); coding standard configuration moved to `.php-cs-fixer.dist.php`
+* `BoardMembersApi::setRole()` now sends a `PUT` request as documented by Trello (was `POST`)
+
+### Fixed
+
+* Wrong base paths of `OrganizationBoardsApi` (`organization/` instead of `organizations/`), `MemberBoardBackgroundsApi` and `MemberBoardStarsApi` (`member/` instead of `members/`) and `MemberCustomBackgroundsApi` (`customBackgrounds` instead of `customBoardBackgrounds`)
+
+### Removed
+
+* Support for PHP versions older than PHP 8.5
 
 ## [2.0.0] - 2025-03-13
 

@@ -10,7 +10,7 @@ use Semaio\TrelloApi\Tests\Api\ApiTestCase;
 
 class OrganizationBoardsApiTest extends ApiTestCase
 {
-    protected string $apiPath = 'organization/#id#/boards';
+    protected string $apiPath = 'organizations/#id#/boards';
 
     #[Test]
     public function shouldGetAllActions(): void

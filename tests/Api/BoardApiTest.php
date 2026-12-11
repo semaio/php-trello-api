@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace Semaio\TrelloApi\Tests\Api;
 
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use Semaio\TrelloApi\Api\Board\BoardActionsApi;
 use Semaio\TrelloApi\Api\Board\BoardCardListsApi;
 use Semaio\TrelloApi\Api\Board\BoardCardsApi;
 use Semaio\TrelloApi\Api\Board\BoardChecklistsApi;
+use Semaio\TrelloApi\Api\Board\BoardExportsApi;
 use Semaio\TrelloApi\Api\Board\BoardLabelsApi;
 use Semaio\TrelloApi\Api\Board\BoardMembersApi;
 use Semaio\TrelloApi\Api\Board\BoardMembershipsApi;
@@ -20,6 +22,7 @@ use Semaio\TrelloApi\Api\BoardApi;
 use Semaio\TrelloApi\Exception\InvalidArgumentException;
 use Semaio\TrelloApi\Exception\MissingArgumentException;
 
+#[AllowMockObjectsWithoutExpectations]
 #[Group('unit')]
 class BoardApiTest extends ApiTestCase
 {
@@ -336,6 +339,12 @@ class BoardApiTest extends ApiTestCase
     public function shouldGetPreferencesApiObject(): void
     {
         static::assertInstanceOf(BoardPreferencesApi::class, $this->getApiMock()->preferences());
+    }
+
+    #[Test]
+    public function shouldGetExportsApiObject(): void
+    {
+        static::assertInstanceOf(BoardExportsApi::class, $this->getApiMock()->exports());
     }
 
     protected function getApiClass(): string

@@ -37,7 +37,7 @@ class TokenModel extends AbstractModel implements TokenModelInterface
      */
     public function getMember()
     {
-        return new MemberModel($this->client, $this->client->getMemberApi(), $this->data['idMember']);
+        return new MemberModel($this->client, $this->client->members(), $this->data['idMember']);
     }
 
     /**
@@ -72,7 +72,7 @@ class TokenModel extends AbstractModel implements TokenModelInterface
         $webhooks = [];
 
         foreach ($this->data['webhooks'] as $webhook) {
-            $webhooks[] = new WebhookModel($this->client, $this->client->getWebhookApi(), $webhook['id']);
+            $webhooks[] = new WebhookModel($this->client, $this->client->webhooks(), $webhook['id']);
         }
 
         return $webhooks;

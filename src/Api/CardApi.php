@@ -12,16 +12,7 @@ use Semaio\TrelloApi\Api\Card\CardMembersApi;
 use Semaio\TrelloApi\Api\Card\CardStickersApi;
 
 /**
- * @see https://trello.com/docs/api/card
- *
- * Unimplemented:
- * - https://trello.com/docs/api/card/#put-1-cards-card-id-or-shortlink-checklist-idchecklist-checkitem-idcheckitem-name
- * - https://trello.com/docs/api/card/#put-1-cards-card-id-or-shortlink-checklist-idchecklist-checkitem-idcheckitem-pos
- * - https://trello.com/docs/api/card/#put-1-cards-card-id-or-shortlink-checklist-idchecklist-checkitem-idcheckitem-state
- * - https://trello.com/docs/api/card/#put-1-cards-card-id-or-shortlink-checklist-idchecklistcurrent-checkitem-idcheckitem
- * - https://trello.com/docs/api/card/#post-1-cards-card-id-or-shortlink-checklist-idchecklist-checkitem
- * - https://trello.com/docs/api/card/#post-1-cards-card-id-or-shortlink-checklist-idchecklist-checkitem-idcheckitem-converttocard
- * - https://trello.com/docs/api/card/#post-1-cards-card-id-or-shortlink-markassociatednotificationsread
+ * @see https://developer.atlassian.com/cloud/trello/rest/api-group-cards/
  */
 class CardApi extends AbstractApi
 {
@@ -287,5 +278,51 @@ class CardApi extends AbstractApi
     public function stickers(): CardStickersApi
     {
         return new CardStickersApi($this->client);
+    }
+
+    /**
+     * Get the shared plugin data of a given card.
+     */
+    public function getPluginData(string $id): array
+    {
+        return $this->get($this->getPath().'/'.rawurlencode($id).'/pluginData');
+    }
+
+    /**
+     * Get the custom field items of a given card.
+     */
+    public function getCustomFieldItems(string $id): array
+    {
+        return $this->get($this->getPath().'/'.rawurlencode($id).'/customFieldItems');
+    }
+
+    /**
+     * Set, update or clear the value of a custom field on a given card.
+     *
+     * @param array $data e.g. ['value' => ['text' => 'foo']], ['idValue' => '...'] or ['value' => ''] to clear
+     */
+    public function setCustomFieldItem(string $id, string $customFieldId, array $data): array
+    {
+        return $this->putJson($this->getPath().'/'.rawurlencode($id).'/customField/'.rawurlencode($customFieldId).'/item', $data);
+    }
+
+    /**
+     * Set, update or clear the values of multiple custom fields on a given card.
+     *
+     * @param array[] $customFieldItems List of ['idCustomField' => '...', 'value' => [...]] or ['idCustomField' => '...', 'idValue' => '...']
+     */
+    public function setCustomFieldItems(string $id, array $customFieldItems): array
+    {
+        return $this->putJson($this->getPath().'/'.rawurlencode($id).'/customFields', [
+            'customFieldItems' => array_values($customFieldItems),
+        ]);
+    }
+
+    /**
+     * Mark all notifications associated with a given card as read.
+     */
+    public function markAssociatedNotificationsRead(string $id): array
+    {
+        return $this->post($this->getPath().'/'.rawurlencode($id).'/markAssociatedNotificationsRead');
     }
 }

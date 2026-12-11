@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Semaio\TrelloApi\Tests\Api;
 
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
+use Semaio\TrelloApi\Api\Action\ActionReactionsApi;
 use Semaio\TrelloApi\Api\ActionApi;
 use Semaio\TrelloApi\Exception\InvalidArgumentException;
 
@@ -308,6 +310,13 @@ class ActionApiTest extends ApiTestCase
         $api->expects($this->never())->method('get');
 
         $api->getOrganizationField($this->fakeParentId, 'unexisting');
+    }
+
+    #[Test]
+    #[AllowMockObjectsWithoutExpectations]
+    public function shouldGetReactionsApiObject(): void
+    {
+        static::assertInstanceOf(ActionReactionsApi::class, $this->getApiMock()->reactions());
     }
 
     protected function getApiClass(): string

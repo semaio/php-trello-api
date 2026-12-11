@@ -92,7 +92,6 @@ interface CardModelInterface extends ModelInterface
     /**
      * Set due date.
      *
-     * @param \DateTime $due
      *
      * @return CardModelInterface
      */

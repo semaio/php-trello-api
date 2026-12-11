@@ -8,6 +8,7 @@ use Semaio\TrelloApi\Api\Board\BoardActionsApi;
 use Semaio\TrelloApi\Api\Board\BoardCardListsApi;
 use Semaio\TrelloApi\Api\Board\BoardCardsApi;
 use Semaio\TrelloApi\Api\Board\BoardChecklistsApi;
+use Semaio\TrelloApi\Api\Board\BoardExportsApi;
 use Semaio\TrelloApi\Api\Board\BoardLabelsApi;
 use Semaio\TrelloApi\Api\Board\BoardMembersApi;
 use Semaio\TrelloApi\Api\Board\BoardMembershipsApi;
@@ -16,15 +17,7 @@ use Semaio\TrelloApi\Api\Board\BoardPowerUpsApi;
 use Semaio\TrelloApi\Api\Board\BoardPreferencesApi;
 
 /**
- * @see https://trello.com/docs/api/board
- *
- * Not implemented:
- * - Board my preferences API @see Board\BoardMyPreferencesApi
- * - Board preferences API @see Board\BoardPreferencesApi
- * - Board power ups API @see Board\BoardPowerUpsApi
- * - Board memberships API @see Board\BoardMembershipsApi
- * - https://trello.com/docs/api/board/#post-1-boards-board-id-calendarkey-generate
- * - https://trello.com/docs/api/board/#post-1-boards-board-id-emailkey-generate
+ * @see https://developer.atlassian.com/cloud/trello/rest/api-group-boards/
  */
 class BoardApi extends AbstractApi
 {
@@ -247,5 +240,52 @@ class BoardApi extends AbstractApi
     public function powerUps(): BoardPowerUpsApi
     {
         return new BoardPowerUpsApi($this->client);
+    }
+
+    /**
+     * Remove a board.
+     */
+    public function remove(string $id): array
+    {
+        return $this->delete($this->getPath().'/'.rawurlencode($id));
+    }
+
+    /**
+     * Get the custom field definitions of a given board.
+     */
+    public function getCustomFields(string $id, array $params = []): array
+    {
+        return $this->get($this->getPath().'/'.rawurlencode($id).'/customFields', $params);
+    }
+
+    /**
+     * Generate a new calendar key for a given board.
+     */
+    public function generateCalendarKey(string $id): array
+    {
+        return $this->post($this->getPath().'/'.rawurlencode($id).'/calendarKey/generate');
+    }
+
+    /**
+     * Generate a new email key for a given board.
+     */
+    public function generateEmailKey(string $id): array
+    {
+        return $this->post($this->getPath().'/'.rawurlencode($id).'/emailKey/generate');
+    }
+
+    /**
+     * Add an organization tag (collection) to a given board.
+     */
+    public function addTag(string $id, string $tagId): array
+    {
+        return $this->post($this->getPath().'/'.rawurlencode($id).'/idTags', [
+            'value' => $tagId,
+        ]);
+    }
+
+    public function exports(): BoardExportsApi
+    {
+        return new BoardExportsApi($this->client);
     }
 }

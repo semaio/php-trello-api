@@ -18,7 +18,6 @@ class BoardMembersApi extends AbstractApi
     /**
      * Base path of board members api.
      *
-     * @var string
      */
     protected string $path = 'boards/#id#/members';
 
@@ -124,7 +123,7 @@ class BoardMembersApi extends AbstractApi
      *
      * @see https://trello.com/docs/api/board/index.html#put-1-boards-board-id-members-idmember
      */
-    public function setRole(string $id, string $memberOrOrganization, string $role): array
+    public function setRole(string $id, string $memberOrOrganization, string $role, array $params = []): array
     {
         $roles = ['normal', 'observer', 'admin'];
 
@@ -132,11 +131,8 @@ class BoardMembersApi extends AbstractApi
             throw new InvalidArgumentException(sprintf('The "role" parameter must be one of "%s".', implode(', ', $roles)));
         }
 
-        $params = [
-            'idMember' => $memberOrOrganization,
-            'type' => $role,
-        ];
+        $params['type'] = $role;
 
-        return $this->post($this->getPath($id).'/'.rawurlencode($memberOrOrganization), $params);
+        return $this->put($this->getPath($id).'/'.rawurlencode($memberOrOrganization), $params);
     }
 }

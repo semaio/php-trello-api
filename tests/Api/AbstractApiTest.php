@@ -8,12 +8,14 @@ use DateMalformedStringException;
 use DateTime;
 use DateTimeZone;
 use GuzzleHttp\Client as GuzzleClient;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Semaio\TrelloApi\Client\TrelloClientInterface;
 use Semaio\TrelloApi\Tests\Fake\AbstractApiFake;
 
+#[AllowMockObjectsWithoutExpectations]
 class AbstractApiTest extends TestCase
 {
     #[Test]
@@ -22,7 +24,7 @@ class AbstractApiTest extends TestCase
         $response = ['value'];
 
         $httpClient = $this->getTrelloClientMock();
-        $httpClient
+        $httpClient->expects($this->once())
             ->method('get')
             ->with('/path', [
                 'param1' => 'param1value',
@@ -167,6 +169,38 @@ class AbstractApiTest extends TestCase
     /**
      * @return MockObject|TrelloClientInterface
      */
+    #[Test]
+    public function it_can_pass_post_json_request_to_client(): void
+    {
+        $response = ['value'];
+
+        $httpClient = $this->getTrelloClientMock();
+        $httpClient->expects($this->once())
+            ->method('request')
+            ->with('POST', '/path', ['param1' => 'param1value'], ['Content-Type' => 'application/json'], ['key' => ['nested' => true]])
+            ->willReturn($response);
+
+        $api = new AbstractApiFake($httpClient);
+
+        static::assertEquals($response, $api->postJson('/path', ['key' => ['nested' => true]], ['param1' => 'param1value']));
+    }
+
+    #[Test]
+    public function it_can_pass_put_json_request_to_client(): void
+    {
+        $response = ['value'];
+
+        $httpClient = $this->getTrelloClientMock();
+        $httpClient->expects($this->once())
+            ->method('request')
+            ->with('PUT', '/path', ['param1' => 'param1value'], ['Content-Type' => 'application/json'], ['key' => ['nested' => true]])
+            ->willReturn($response);
+
+        $api = new AbstractApiFake($httpClient);
+
+        static::assertEquals($response, $api->putJson('/path', ['key' => ['nested' => true]], ['param1' => 'param1value']));
+    }
+
     protected function getTrelloClientMock(): TrelloClientInterface|MockObject
     {
         return $this->getMockBuilder(TrelloClientInterface::class)
@@ -175,7 +209,6 @@ class AbstractApiTest extends TestCase
     }
 
     /**
-     * @return GuzzleClient
      */
     protected function getHttpClientMock(): GuzzleClient
     {

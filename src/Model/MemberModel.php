@@ -307,7 +307,7 @@ class MemberModel extends AbstractModel implements MemberModelInterface
         $boards = [];
 
         foreach ($this->data['idBoards'] as $boardId) {
-            $boards[] = new BoardModel($this->client, $this->client->getBoardApi(), $boardId);
+            $boards[] = new BoardModel($this->client, $this->client->boards(), $boardId);
         }
 
         return $boards;
@@ -339,7 +339,7 @@ class MemberModel extends AbstractModel implements MemberModelInterface
         $boards = [];
 
         foreach ($this->data['idBoardsPinned'] as $boardId) {
-            $boards[] = new BoardModel($this->client, $this->client->getBoardApi(), $boardId);
+            $boards[] = new BoardModel($this->client, $this->client->boards(), $boardId);
         }
 
         return $boards;
@@ -371,7 +371,7 @@ class MemberModel extends AbstractModel implements MemberModelInterface
         $organizations = [];
 
         foreach ($this->data['idOrganizations'] as $organizationId) {
-            $organizations[] = new OrganizationModel($this->client, $this->client->getOrganizationApi(), $organizationId);
+            $organizations[] = new OrganizationModel($this->client, $this->client->organizations(), $organizationId);
         }
 
         return $organizations;

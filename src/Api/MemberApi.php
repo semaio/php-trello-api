@@ -4,31 +4,21 @@ declare(strict_types=1);
 
 namespace Semaio\TrelloApi\Api;
 
+use Semaio\TrelloApi\Api\Member\Board\MemberBoardBackgroundsApi;
+use Semaio\TrelloApi\Api\Member\Board\MemberBoardStarsApi;
 use Semaio\TrelloApi\Api\Member\MemberActionsApi;
 use Semaio\TrelloApi\Api\Member\MemberBoardsApi;
 use Semaio\TrelloApi\Api\Member\MemberCardsApi;
 use Semaio\TrelloApi\Api\Member\MemberCustomBackgroundsApi;
 use Semaio\TrelloApi\Api\Member\MemberCustomEmojiApi;
 use Semaio\TrelloApi\Api\Member\MemberCustomStickersApi;
+use Semaio\TrelloApi\Api\Member\MemberNotificationChannelSettingsApi;
 use Semaio\TrelloApi\Api\Member\MemberNotificationsApi;
 use Semaio\TrelloApi\Api\Member\MemberOrganizationsApi;
 use Semaio\TrelloApi\Api\Member\MemberSavedSearchesApi;
 
 /**
- * @see https://trello.com/docs/api/member
- *
- * Not implemented:
- * - Board backgrounds API @see Member\Board\MemberBoardBackgroundsApi
- * - Board stars API @see Member\Board\MemberBoardStarsApi
- * - Custom backgrounds API @see Member\MemberCustomBackgroundsApi
- * - Saved Searches API @see Member\MemberSavedSearchesApi
- * - Custom Emoji API @see Member\MemberCustomEmojiApi
- * - Custom Stickers API @see Member\MemberCustomStickersApi
- * - https://trello.com/docs/api/member/#get-1-members-idmember-or-username-tokens
- * - https://trello.com/docs/api/member/#put-1-members-idmember-or-username-prefs-colorblind
- * - https://trello.com/docs/api/member/#put-1-members-idmember-or-username-prefs-minutesbetweensummaries
- * - https://trello.com/docs/api/member/#post-1-members-idmember-or-username-onetimemessagesdismissed
- * - https://trello.com/docs/api/member/#post-1-members-idmember-or-username-unpaidaccount
+ * @see https://developer.atlassian.com/cloud/trello/rest/api-group-members/
  */
 class MemberApi extends AbstractApi
 {
@@ -211,5 +201,38 @@ class MemberApi extends AbstractApi
     public function savedSearches(): MemberSavedSearchesApi
     {
         return new MemberSavedSearchesApi($this->client);
+    }
+
+    /**
+     * Get the app tokens of a given member.
+     */
+    public function getTokens(string $id, array $params = []): array
+    {
+        return $this->get($this->getPath().'/'.rawurlencode($id).'/tokens', $params);
+    }
+
+    /**
+     * Dismiss a one-time message for a given member.
+     */
+    public function dismissOneTimeMessage(string $id, string $message): array
+    {
+        return $this->post($this->getPath().'/'.rawurlencode($id).'/oneTimeMessagesDismissed', [
+            'value' => $message,
+        ]);
+    }
+
+    public function boardBackgrounds(): MemberBoardBackgroundsApi
+    {
+        return new MemberBoardBackgroundsApi($this->client);
+    }
+
+    public function boardStars(): MemberBoardStarsApi
+    {
+        return new MemberBoardStarsApi($this->client);
+    }
+
+    public function notificationChannelSettings(): MemberNotificationChannelSettingsApi
+    {
+        return new MemberNotificationChannelSettingsApi($this->client);
     }
 }

@@ -36,7 +36,7 @@ class Manager implements ManagerInterface
      */
     public function getAction(string $id): ActionModelInterface
     {
-        return new ActionModel($this->client, $this->client->getActionApi(), $id);
+        return new ActionModel($this->client, $this->client->actions(), $id);
     }
 
     /**
@@ -44,7 +44,7 @@ class Manager implements ManagerInterface
      */
     public function getBoard(?string $id = null): BoardModelInterface
     {
-        return new BoardModel($this->client, $this->client->getBoardApi(), $id);
+        return new BoardModel($this->client, $this->client->boards(), $id);
     }
 
     /**
@@ -52,7 +52,7 @@ class Manager implements ManagerInterface
      */
     public function getCard($id = null): CardModelInterface
     {
-        return new CardModel($this->client, $this->client->getCardApi(), $id);
+        return new CardModel($this->client, $this->client->cards(), $id);
     }
 
     /**
@@ -60,7 +60,7 @@ class Manager implements ManagerInterface
      */
     public function getCardList(?string $id = null): CardListModelInterface
     {
-        return new CardListModel($this->client, $this->client->getCardListApi(), $id);
+        return new CardListModel($this->client, $this->client->lists(), $id);
     }
 
     /**
@@ -68,7 +68,7 @@ class Manager implements ManagerInterface
      */
     public function getChecklist(?string $id = null): ChecklistModelInterface
     {
-        return new ChecklistModel($this->client, $this->client->getChecklistApi(), $id);
+        return new ChecklistModel($this->client, $this->client->checklists(), $id);
     }
 
     /**
@@ -76,7 +76,7 @@ class Manager implements ManagerInterface
      */
     public function getMember(?string $id = null): MemberModelInterface
     {
-        return new MemberModel($this->client, $this->client->getMemberApi(), $id);
+        return new MemberModel($this->client, $this->client->members(), $id);
     }
 
     /**
@@ -84,7 +84,7 @@ class Manager implements ManagerInterface
      */
     public function getOrganization(?string $id = null): OrganizationModelInterface
     {
-        return new OrganizationModel($this->client, $this->client->getOrganizationApi(), $id);
+        return new OrganizationModel($this->client, $this->client->organizations(), $id);
     }
 
     /**
@@ -92,7 +92,7 @@ class Manager implements ManagerInterface
      */
     public function getToken(string $id): TokenModelInterface
     {
-        return new TokenModel($this->client, $this->client->getTokenApi(), $id);
+        return new TokenModel($this->client, $this->client->tokens(), $id);
     }
 
     /**
@@ -100,6 +100,6 @@ class Manager implements ManagerInterface
      */
     public function getWebhook(string $id): WebhookModelInterface
     {
-        return new Model\WebhookModel($this->client, $this->client->getWebhookApi(), $id);
+        return new Model\WebhookModel($this->client, $this->client->webhooks(), $id);
     }
 }

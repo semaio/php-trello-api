@@ -15,12 +15,15 @@ abstract class AbstractApi implements ApiInterface
     /**
      * @var array
      */
-    public static array $fields;
+    private const array JSON_HEADERS = [
+        'Content-Type' => 'application/json',
+    ];
+
+    public static array $fields = [];
 
     /**
      * API sub namespace.
      *
-     * @var string
      */
     protected string $path;
 
@@ -116,6 +119,22 @@ abstract class AbstractApi implements ApiInterface
     public function delete(string $uri, array $parameters = [], array $headers = []): array
     {
         return $this->client->delete($uri, $this->transformParameters($parameters), $headers);
+    }
+
+    /**
+     * Send a POST request with a JSON encoded request body.
+     */
+    public function postJson(string $uri, array $body, array $parameters = []): array
+    {
+        return $this->client->request(TrelloClientInterface::METHOD_POST, $uri, $parameters, self::JSON_HEADERS, $body);
+    }
+
+    /**
+     * Send a PUT request with a JSON encoded request body.
+     */
+    public function putJson(string $uri, array $body, array $parameters = []): array
+    {
+        return $this->client->request(TrelloClientInterface::METHOD_PUT, $uri, $parameters, self::JSON_HEADERS, $body);
     }
 
     /**

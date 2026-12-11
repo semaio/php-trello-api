@@ -5,18 +5,30 @@ declare(strict_types=1);
 namespace Semaio\TrelloApi;
 
 use Semaio\TrelloApi\Api\ActionApi;
+use Semaio\TrelloApi\Api\ApplicationApi;
+use Semaio\TrelloApi\Api\BatchApi;
 use Semaio\TrelloApi\Api\BoardApi;
 use Semaio\TrelloApi\Api\CardApi;
 use Semaio\TrelloApi\Api\CardListApi;
 use Semaio\TrelloApi\Api\ChecklistApi;
+use Semaio\TrelloApi\Api\CustomFieldApi;
+use Semaio\TrelloApi\Api\EmojiApi;
+use Semaio\TrelloApi\Api\EnterpriseApi;
 use Semaio\TrelloApi\Api\LabelApi;
 use Semaio\TrelloApi\Api\MemberApi;
 use Semaio\TrelloApi\Api\NotificationApi;
 use Semaio\TrelloApi\Api\OrganizationApi;
+use Semaio\TrelloApi\Api\PluginApi;
+use Semaio\TrelloApi\Api\SearchApi;
 use Semaio\TrelloApi\Api\TokenApi;
 use Semaio\TrelloApi\Api\WebhookApi;
 use Semaio\TrelloApi\Client\TrelloClientInterface;
 
+/**
+ * Entry point to the Trello REST API. Every method returns the API of the endpoint group of the same name.
+ *
+ * @see https://developer.atlassian.com/cloud/trello/rest/
+ */
 interface ClientInterface
 {
     /**
@@ -24,58 +36,39 @@ interface ClientInterface
      */
     public function getTrelloClient(): TrelloClientInterface;
 
-    /**
-     * Get the Trello API Action.
-     */
-    public function getActionApi(): ActionApi;
+    public function actions(): ActionApi;
 
-    /**
-     * Get the Trello API Board.
-     */
-    public function getBoardApi(): BoardApi;
+    public function applications(): ApplicationApi;
 
-    /**
-     * Get the Trello API Card.
-     */
-    public function getCardApi(): CardApi;
+    public function batch(): BatchApi;
 
-    /**
-     * Get the Trello API CardList.
-     */
-    public function getCardListApi(): CardListApi;
+    public function boards(): BoardApi;
 
-    /**
-     * Get the Trello API Checklist.
-     */
-    public function getChecklistApi(): ChecklistApi;
+    public function cards(): CardApi;
 
-    /**
-     * Get the Trello API Label.
-     */
-    public function getLabelApi(): LabelApi;
+    public function checklists(): ChecklistApi;
 
-    /**
-     * Get the Trello API Member.
-     */
-    public function getMemberApi(): MemberApi;
+    public function customFields(): CustomFieldApi;
 
-    /**
-     * Get the Trello API Notification.
-     */
-    public function getNotificationApi(): NotificationApi;
+    public function emoji(): EmojiApi;
 
-    /**
-     * Get the Trello API Organization.
-     */
-    public function getOrganizationApi(): OrganizationApi;
+    public function enterprises(): EnterpriseApi;
 
-    /**
-     * Get the Trello API Token.
-     */
-    public function getTokenApi(): TokenApi;
+    public function labels(): LabelApi;
 
-    /**
-     * Get the Trello API Webhook.
-     */
-    public function getWebhookApi(): WebhookApi;
+    public function lists(): CardListApi;
+
+    public function members(): MemberApi;
+
+    public function notifications(): NotificationApi;
+
+    public function organizations(): OrganizationApi;
+
+    public function plugins(): PluginApi;
+
+    public function search(): SearchApi;
+
+    public function tokens(): TokenApi;
+
+    public function webhooks(): WebhookApi;
 }

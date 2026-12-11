@@ -109,4 +109,30 @@ class CardChecklistsApi extends AbstractApi
             $this->getPath($id).'/'.rawurlencode($checklistId).'/checkItem/'.rawurlencode($checkItemId)
         );
     }
+
+    /**
+     * Get a given check item of a given card.
+     */
+    public function showCheckItem(string $id, string $checkItemId, array $params = []): array
+    {
+        return $this->get('cards/'.rawurlencode($id).'/checkItem/'.rawurlencode($checkItemId), $params);
+    }
+
+    /**
+     * Update a given check item of a given card.
+     *
+     * @param array $data Any of "name", "state", "idChecklist", "pos", "due", "dueReminder", "idMember"
+     */
+    public function updateCheckItem(string $id, string $checkItemId, array $data): array
+    {
+        return $this->put('cards/'.rawurlencode($id).'/checkItem/'.rawurlencode($checkItemId), $data);
+    }
+
+    /**
+     * Remove a given check item from a given card.
+     */
+    public function removeCheckItem(string $id, string $checkItemId): array
+    {
+        return $this->delete('cards/'.rawurlencode($id).'/checkItem/'.rawurlencode($checkItemId));
+    }
 }

@@ -79,6 +79,12 @@ class ChecklistItemsApiTest extends ApiTestCase
         static::assertEquals($response, $api->create($this->fakeParentId, $name, [], true));
     }
 
+    #[Test]
+    public function shouldShowItem(): void
+    {
+        $this->assertApiCall('get', $this->getPath().'/'.$this->fakeId, [], fn (ChecklistItemsApi $api): array => $api->show($this->fakeParentId, $this->fakeId));
+    }
+
     protected function getApiClass(): string
     {
         return ChecklistItemsApi::class;

@@ -324,6 +324,12 @@ class NotificationApiTest extends ApiTestCase
         $api->getOrganizationField($this->fakeParentId, 'unexisting');
     }
 
+    #[Test]
+    public function shouldSetGivenNotificationsRead(): void
+    {
+        $this->assertApiCall('post', 'notifications/all/read', ['ids' => 'n1,n2'], static fn (NotificationApi $api): array => $api->setAllRead(['ids' => 'n1,n2']));
+    }
+
     protected function getApiClass(): string
     {
         return NotificationApi::class;

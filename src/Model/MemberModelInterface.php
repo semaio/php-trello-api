@@ -9,7 +9,6 @@ interface MemberModelInterface extends ModelInterface
     /**
      * Set avatar hash.
      *
-     * @param $avatarHash
      *
      * @return MemberModelInterface
      */
@@ -220,7 +219,6 @@ interface MemberModelInterface extends ModelInterface
     /**
      * Set gravatar hash.
      *
-     * @param $gravatarHash
      *
      * @return MemberModelInterface
      */

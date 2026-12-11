@@ -12,12 +12,10 @@ use Semaio\TrelloApi\Exception\InvalidApiVersionException;
 class Configuration implements ConfigurationInterface
 {
     /**
-     * @var string
      */
     private string $baseUri = 'https://api.trello.com/%s';
 
     /**
-     * @var int
      */
     private int $apiVersion;
 

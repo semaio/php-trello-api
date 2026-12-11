@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Semaio\TrelloApi\Tests\Client;
 
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\Exception;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -22,20 +23,18 @@ use Semaio\TrelloApi\Exception\UnprocessableEntityHttpException;
 /**
  * Class HttpExceptionHandlerTest.
  */
+#[AllowMockObjectsWithoutExpectations]
 class HttpExceptionHandlerTest extends TestCase
 {
     /**
-     * @var HttpExceptionHandler
      */
     protected HttpExceptionHandler $httpExceptionHandler;
 
     /**
-     * @var RequestInterface|MockObject
      */
     protected MockObject|RequestInterface $request;
 
     /**
-     * @var ResponseInterface|MockObject
      */
     protected ResponseInterface|MockObject $response;
 

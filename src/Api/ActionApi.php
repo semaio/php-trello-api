@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Semaio\TrelloApi\Api;
 
+use Semaio\TrelloApi\Api\Action\ActionReactionsApi;
+
 /**
  * @see https://trello.com/docs/api/action
  *
@@ -19,6 +21,9 @@ class ActionApi extends AbstractApi
         'data',
         'type',
         'date',
+        'limits',
+        'display',
+        'memberCreator',
     ];
 
     protected string $path = 'actions';
@@ -195,5 +200,10 @@ class ActionApi extends AbstractApi
         return $this->put($this->getPath().'/'.rawurlencode($id).'/text', [
             'value' => $text,
         ]);
+    }
+
+    public function reactions(): ActionReactionsApi
+    {
+        return new ActionReactionsApi($this->client);
     }
 }

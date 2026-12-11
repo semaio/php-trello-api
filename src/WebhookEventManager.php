@@ -30,7 +30,6 @@ use Symfony\Component\HttpFoundation\Request;
 class WebhookEventManager extends Manager implements WebhookEventManagerInterface
 {
     /**
-     * @var EventDispatcher|EventDispatcherInterface
      */
     protected EventDispatcher|EventDispatcherInterface $dispatcher;
 

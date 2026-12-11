@@ -25,7 +25,6 @@ class BoardPreferencesApi extends AbstractApi
     /**
      * Base path of board preferences api.
      *
-     * @var string
      */
     protected string $path = 'boards/#id#/prefs';
 }

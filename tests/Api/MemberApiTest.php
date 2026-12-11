@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Semaio\TrelloApi\Tests\Api;
 
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use Semaio\TrelloApi\Api\Member\Board\MemberBoardBackgroundsApi;
@@ -14,11 +15,13 @@ use Semaio\TrelloApi\Api\Member\MemberCardsApi;
 use Semaio\TrelloApi\Api\Member\MemberCustomBackgroundsApi;
 use Semaio\TrelloApi\Api\Member\MemberCustomEmojiApi;
 use Semaio\TrelloApi\Api\Member\MemberCustomStickersApi;
+use Semaio\TrelloApi\Api\Member\MemberNotificationChannelSettingsApi;
 use Semaio\TrelloApi\Api\Member\MemberNotificationsApi;
 use Semaio\TrelloApi\Api\Member\MemberOrganizationsApi;
 use Semaio\TrelloApi\Api\Member\MemberSavedSearchesApi;
 use Semaio\TrelloApi\Api\MemberApi;
 
+#[AllowMockObjectsWithoutExpectations]
 #[Group('unit')]
 class MemberApiTest extends ApiTestCase
 {
@@ -234,6 +237,24 @@ class MemberApiTest extends ApiTestCase
     public function shouldGetBoardStarsApiObject(): void
     {
         static::assertInstanceOf(MemberBoardStarsApi::class, $this->getApiMock()->boards()->stars());
+    }
+
+    #[Test]
+    public function shouldGetDirectBoardBackgroundsApiObject(): void
+    {
+        static::assertInstanceOf(MemberBoardBackgroundsApi::class, $this->getApiMock()->boardBackgrounds());
+    }
+
+    #[Test]
+    public function shouldGetDirectBoardStarsApiObject(): void
+    {
+        static::assertInstanceOf(MemberBoardStarsApi::class, $this->getApiMock()->boardStars());
+    }
+
+    #[Test]
+    public function shouldGetNotificationChannelSettingsApiObject(): void
+    {
+        static::assertInstanceOf(MemberNotificationChannelSettingsApi::class, $this->getApiMock()->notificationChannelSettings());
     }
 
     protected function getApiClass(): string

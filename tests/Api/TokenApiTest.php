@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace Semaio\TrelloApi\Tests\Api;
 
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use Semaio\TrelloApi\Api\Token\TokenWebhooksApi;
 use Semaio\TrelloApi\Api\TokenApi;
 use Semaio\TrelloApi\Exception\InvalidArgumentException;
 
+#[AllowMockObjectsWithoutExpectations]
 #[Group('unit')]
 class TokenApiTest extends ApiTestCase
 {

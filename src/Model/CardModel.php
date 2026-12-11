@@ -254,7 +254,7 @@ class CardModel extends AbstractModel implements CardModelInterface
      */
     public function getBoard()
     {
-        return new BoardModel($this->client, $this->client->getBoardApi(), $this->getBoardId());
+        return new BoardModel($this->client, $this->client->boards(), $this->getBoardId());
     }
 
     /**
@@ -288,7 +288,7 @@ class CardModel extends AbstractModel implements CardModelInterface
      */
     public function getList()
     {
-        return new CardListModel($this->client, $this->client->getCardListApi(), $this->getListId());
+        return new CardListModel($this->client, $this->client->lists(), $this->getListId());
     }
 
     public function moveToList($name)
@@ -344,7 +344,7 @@ class CardModel extends AbstractModel implements CardModelInterface
         $checklists = [];
 
         foreach ($this->getChecklistIds() as $id) {
-            $checklists[] = new ChecklistModel($this->client, $this->client->getChecklistApi(), $id);
+            $checklists[] = new ChecklistModel($this->client, $this->client->checklists(), $id);
         }
 
         return array_merge($checklists, $this->newChecklists);
@@ -395,7 +395,7 @@ class CardModel extends AbstractModel implements CardModelInterface
 
         if (!$checklist instanceof ChecklistModelInterface) {
             $name = $checklist;
-            $checklist = new ChecklistModel($this->client, $this->client->getChecklistApi());
+            $checklist = new ChecklistModel($this->client, $this->client->checklists());
             $checklist->setName($name);
         }
 
@@ -519,7 +519,7 @@ class CardModel extends AbstractModel implements CardModelInterface
         $members = [];
 
         foreach ($this->getMemberIds() as $id) {
-            $members[] = new MemberModel($this->client, $this->client->getMemberApi(), $id);
+            $members[] = new MemberModel($this->client, $this->client->members(), $id);
         }
 
         return $members;
@@ -605,7 +605,7 @@ class CardModel extends AbstractModel implements CardModelInterface
         $members = [];
 
         foreach ($this->getMembersVotedIds() as $id) {
-            $members[] = new MemberModel($this->client, $this->client->getMemberApi(), $id);
+            $members[] = new MemberModel($this->client, $this->client->members(), $id);
         }
 
         return $members;

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Semaio\TrelloApi\Tests\Client;
 
 use JsonException;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\Exception;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -16,30 +17,26 @@ use Semaio\TrelloApi\Client\TrelloClient;
 use Semaio\TrelloApi\Client\TrelloClientInterface;
 use Semaio\TrelloApi\Routing\UriGeneratorInterface;
 
+#[AllowMockObjectsWithoutExpectations]
 class TrelloClientTest extends TestCase
 {
     /**
-     * @var HttpClientInterface|MockObject
      */
     protected MockObject|HttpClientInterface $httpClient;
 
     /**
-     * @var UriGeneratorInterface|MockObject
      */
     protected MockObject|UriGeneratorInterface $uriGenerator;
 
     /**
-     * @var ResponseInterface|MockObject
      */
     protected ResponseInterface|MockObject $response;
 
     /**
-     * @var StreamInterface|MockObject
      */
     protected MockObject|StreamInterface $stream;
 
     /**
-     * @var TrelloClient
      */
     protected TrelloClient $trelloClient;
 
