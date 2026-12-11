@@ -44,7 +44,13 @@ jobs:
                 run: vendor/bin/phpunit --coverage-clover clover.xml
 
             -   name: Coverage Check
-                uses: ericsizemore/phpunit-coverage-check-action@1.0.0
-                with:
-                    clover_file: 'clover.xml'
-                    threshold: 75
+                run: |
+                    php -r '
+                        $threshold = 75;
+                        $metrics = simplexml_load_file("clover.xml")->project->metrics;
+                        $total = (int) $metrics["elements"];
+                        $covered = (int) $metrics["coveredelements"];
+                        $coverage = $total > 0 ? $covered / $total * 100 : 0;
+                        printf("Code coverage: %.2f%% (threshold: %d%%)\n", $coverage, $threshold);
+                        exit($coverage >= $threshold ? 0 : 1);
+                    '
